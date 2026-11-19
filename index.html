@@ -233,14 +233,6 @@
                 </button>
             </div>
 
-            <!-- TARJETA: EDITAR MARQUESINA EN VIVO -->
-            <div class="glass rounded-3xl p-6 shadow-xl">
-                <h2 class="text-lg font-black uppercase tracking-widest text-white border-b border-slate-700/80 pb-3 mb-4 flex items-center gap-2">
-                    <i data-lucide="message-square" class="text-blue-400"></i> Texto de Marquesina Inferior (Ticker)
-                </h2>
-                <textarea id="tickerInput" rows="2" class="w-full bg-slate-900/90 text-white font-bold text-xs rounded-xl border border-slate-700 p-3 outline-none focus:border-blue-500 transition-all">✨ ¡Ahorrar tiene premio! Conoce nuestras promociones de Magicuenta y créditos en agencias COOSAJO.</textarea>
-            </div>
-
             <!-- TARJETA: LISTA DE REPRODUCCIÓN DE PANTALLAS -->
             <div class="glass rounded-3xl p-6 shadow-xl">
                 <h2 class="text-lg font-black uppercase tracking-widest text-white border-b border-slate-700/80 pb-3 mb-4 flex items-center gap-2">
@@ -262,18 +254,17 @@
         <div class="col-span-5 flex flex-col items-center justify-center">
             <div class="text-center mb-4">
                 <span class="bg-green-500/20 text-green-400 text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border border-green-500/40">
-                    📺 Simulación en Vivo TV Vertical (9:16)
+                    📺 Simulación en Vivo TV Vertical (60 Años - Sin Cintilla)
                 </span>
             </div>
 
             <!-- SIMULADOR 9:16 -->
             <div class="phone-mockup flex flex-col justify-between p-4">
                 
-                <!-- HEADER SIMULADO -->
+                <!-- HEADER SIMULADO CON LOGO 60 AÑOS -->
                 <div class="flex justify-between items-center bg-slate-900/90 p-2.5 rounded-xl border border-slate-800 z-20">
-                    <div class="text-left">
-                        <p class="font-black text-xs text-white leading-none">COOSAJO</p>
-                        <p class="text-[8px] text-green-400 font-bold uppercase tracking-wider">Señalización TV</p>
+                    <div class="flex items-center gap-2">
+                        <img src="uploads/logo_60_anos.png" class="h-9 object-contain" alt="Logo 60 Años COOSAJO">
                     </div>
                     <div class="text-right">
                         <p class="font-black text-xs text-white leading-none">17:35</p>
@@ -281,16 +272,9 @@
                     </div>
                 </div>
 
-                <!-- CONTENEDOR DE IMAGEN VERTICAL -->
-                <div class="absolute inset-0 z-10 flex items-center justify-center p-2 pt-16 pb-14">
+                <!-- CONTENEDOR DE IMAGEN VERTICAL (SIN CINTILLA - PANTALLA COMPLETA) -->
+                <div class="absolute inset-0 z-10 flex items-center justify-center p-2 pt-16 pb-2">
                     <img id="previewImg" src="uploads/LATERALE_1_1786571371.png" class="w-full h-full object-cover rounded-xl shadow-lg border border-slate-800">
-                </div>
-
-                <!-- MARQUESINA SIMULADA -->
-                <div class="relative z-20 bg-slate-900/90 border-t-2 border-green-500 rounded-b-xl py-2 px-3 overflow-hidden">
-                    <div class="whitespace-nowrap font-extrabold text-[10px] text-white tracking-wide marquee-anim">
-                        <span id="previewMarquee">✨ ¡Ahorrar tiene premio! Conoce nuestras promociones de Magicuenta y créditos en agencias COOSAJO.</span>
-                    </div>
                 </div>
 
             </div>
