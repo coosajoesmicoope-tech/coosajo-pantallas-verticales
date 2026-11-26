@@ -130,76 +130,13 @@
       z-index: 10;
       flex: 1;
       display: grid;
-      grid-template-columns: 380px 1fr 340px;
-      gap: 30px;
-      padding: 24px 40px;
+      grid-template-columns: 1fr 340px;
+      gap: 40px;
+      padding: 24px 60px;
       align-items: center;
-    }
-
-    /* COLUMNA IZQUIERDA: Código QR de Entrada */
-    .qr-hero-card {
-      background: rgba(2, 20, 65, 0.82);
-      border: 2px solid var(--green-neon);
-      border-radius: 28px;
-      padding: 26px 20px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 230, 38, 0.25);
-      backdrop-filter: blur(16px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .qr-hero-title {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #fff;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 6px;
-    }
-
-    .qr-hero-sub {
-      font-size: 0.85rem;
-      color: #a0c0f0;
-      margin-bottom: 18px;
-    }
-
-    .qr-image-wrapper {
-      width: 250px;
-      height: 250px;
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .qr-image-wrapper img {
+      max-width: 1600px;
+      margin: 0 auto;
       width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .qr-call-to-action {
-      margin-top: 16px;
-      background: linear-gradient(135deg, var(--green-neon), var(--green-deep));
-      color: #011438;
-      font-weight: 900;
-      font-size: 0.92rem;
-      padding: 10px 18px;
-      border-radius: 20px;
-      letter-spacing: 1px;
-      box-shadow: 0 6px 20px rgba(0, 230, 38, 0.4);
-      animation: pulseButton 2s infinite ease-in-out;
-    }
-    @keyframes pulseButton {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
     }
 
     /* COLUMNA CENTRAL: Pantalla Gigante de Resultados */
@@ -210,20 +147,21 @@
       justify-content: center;
       text-align: center;
       height: 100%;
+      width: 100%;
     }
 
     .stage-card {
       width: 100%;
-      max-width: 750px;
+      max-width: 950px;
       background: rgba(1, 16, 52, 0.88);
       border: 2.5px solid rgba(0, 230, 38, 0.5);
       border-radius: 36px;
-      padding: 40px 30px;
+      padding: 45px 40px;
       box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(0, 60, 200, 0.3);
       backdrop-filter: blur(20px);
       position: relative;
       overflow: hidden;
-      min-height: 380px;
+      min-height: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -510,29 +448,12 @@
   <!-- Contenido Central -->
   <main>
 
-    <!-- Tarjeta del QR de Escaneo -->
-    <div class="qr-hero-card">
-      <div class="qr-hero-title">¡PARTICIPA YA!</div>
-      <div class="qr-hero-sub">Apunta tu cámara al código QR</div>
-      
-      <div class="qr-image-wrapper">
-        <img id="tv-qr-image" src="codigos_qr_generados/qr_maestro_dinamica.png" alt="Código QR">
-      </div>
-
-      <div class="qr-call-to-action">
-        📲 ESCANEA CON TU CELULAR
-      </div>
-      <div style="font-size: 0.72rem; color: #8fa5c7; margin-top: 10px;" id="tv-url-display">
-        http://red-local/jugar
-      </div>
-    </div>
-
     <!-- Escenario Principal de Resultados -->
     <div class="center-stage">
       <div class="stage-card" id="stage-card">
         
         <div class="stage-status" id="stage-status">
-          🎲 LANZA EL DADO Y ESCANEA LA CARA 🎲
+          🎲 LANZA EL DADO Y ESCANEA EL QR 🎲
         </div>
 
         <!-- Dado 3D en la Pantalla Gigante -->
@@ -572,7 +493,7 @@
         </div>
 
         <div class="stage-subtext" id="stage-subtext">
-          Lanza el dado sobre la mesa y escanea la cara que quede arriba.
+          Lanza el dado sobre la mesa y escanea el código QR de la cara que caiga.
         </div>
 
         <div id="stage-folio-container" style="display: none;">
@@ -815,10 +736,10 @@
       // Volver a modo de espera después de 14 segundos
       setTimeout(() => {
         if (!visorShuffling) {
-          statusElem.textContent = '✨ ESCANEA PARA EMPEZAR ✨';
+          statusElem.textContent = '🎲 LANZA EL DADO Y ESCANEA EL QR 🎲';
           wordElem.className = 'stage-word';
-          wordElem.textContent = '¡ESPERANDO PARTICIPANTE!';
-          subtextElem.textContent = 'Al escanear el código QR, tu celular activará esta pantalla al instante.';
+          wordElem.textContent = '¡LISTO PARA JUGAR!';
+          subtextElem.textContent = 'Lanza el dado sobre la mesa y escanea el código QR de la cara que caiga.';
           folioContainer.style.display = 'none';
         }
       }, 14000);
