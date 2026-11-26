@@ -6,3 +6,4 @@ __pycache__/
 *.log
 scratch/
 node_modules/
+signage_extracted/

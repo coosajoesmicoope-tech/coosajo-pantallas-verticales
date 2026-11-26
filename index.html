@@ -51,10 +51,17 @@
         let slideTimer = null;
 
         function updatePreview() {
-            if (playlist.length === 0) return;
-            const item = playlist[currentSlideIndex];
             const imgEl = document.getElementById('previewImg');
-            if (imgEl) {
+            const emptyEl = document.getElementById('emptyMockupNotice');
+            if (!playlist || playlist.length === 0) {
+                if (imgEl) imgEl.classList.add('hidden');
+                if (emptyEl) emptyEl.classList.remove('hidden');
+                return;
+            }
+            if (imgEl) imgEl.classList.remove('hidden');
+            if (emptyEl) emptyEl.classList.add('hidden');
+            const item = playlist[currentSlideIndex];
+            if (imgEl && item) {
                 imgEl.src = item.url;
             }
         }
@@ -273,8 +280,14 @@
                 </div>
 
                 <!-- CONTENEDOR DE IMAGEN VERTICAL (SIN CINTILLA - PANTALLA COMPLETA) -->
-                <div class="absolute inset-0 z-10 flex items-center justify-center p-2 pt-16 pb-2">
+                <div class="absolute inset-0 z-10 flex items-center justify-center p-4 pt-20 pb-4">
                     <img id="previewImg" src="uploads/LATERALE_1_1786571371.png" class="w-full h-full object-cover rounded-xl shadow-lg border border-slate-800">
+                    <div id="emptyMockupNotice" class="hidden text-center p-6 bg-slate-900/90 rounded-2xl border-2 border-dashed border-red-500/50 backdrop-blur-md">
+                        <i data-lucide="trash-2" class="w-8 h-8 text-red-400 mx-auto mb-2"></i>
+                        <p class="text-red-400 font-black text-sm mb-1 uppercase tracking-wider">Sin Banners en Lista</p>
+                        <p class="text-slate-300 text-xs">Has eliminado los banners de la reproducción.</p>
+                        <p class="text-slate-500 text-[10px] mt-2">Agrega nuevas imágenes o videos desde el panel izquierdo.</p>
+                    </div>
                 </div>
 
             </div>
